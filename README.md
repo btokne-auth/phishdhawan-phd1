@@ -11,6 +11,8 @@ Then it writes an incident log. A small local inbox reads the same flags from Fl
 
 **The story:** in the Philippines, the day starts before sunrise: work, school, the palengke, then hours of traffic. Many people are just getting through the day, with no time to double-check anything. Around 9 AM, an email offering "financial assistance" feels like a blessing, but it's phishing: one click and a few typed details leave people worse off. Then come fake bank alerts from the same "bank", the panic version of the same trap. PHD1 is the same morning with a defender on watch: by the time the ninth fake email lands, the warnings are already on, and PHD1 is waiting for a person's yes to block the links. More in [`docs/STORY.md`](docs/STORY.md).
 
+**▶ Demo video (1:51):** [youtu.be/V8mD7ndk0h0](https://youtu.be/V8mD7ndk0h0)
+
 ![A real PHD1 run in the terminal: the wave it found, what the AI saw, the warning banners switched on alone in 2.5 seconds, and the link block approved by a human](docs/screenshots/terminal-run.png)
 
 | Before PHD1 | After PHD1 |
@@ -117,7 +119,7 @@ Two flags in one Flagsmith environment, both starting **OFF**:
 - **Triage on the hard test inbox:** 28/30 correct (93%), with 0 phishing emails marked safe (`results_hard.csv`). The 30 emails add a second brand wave (StreamBox), a slow attack spread over 3 hours that must not count as a wave, real alerts that look scary, scams from brands the code doesn't know, Taglish emails and a second prompt injection. Both misses were over-cautious: a job offer asking for an ID (expected needs_human) and a landlord announcing a new bank account, with no link and no data request (expected safe), were both flagged as phishing.
 - **Triage on the original practice set:** 24/25 correct, with 0 phishing emails marked safe.
 - **Response:** wave found (9 emails, 8 fake domains); first protection applied about 2–4 seconds after detection on real runs (up to about 6 seconds on a slower connection).
-- **Reproduced independently:** Neiko re-ran everything on a second Windows laptop with his own Groq and Flagsmith accounts, following only this README. Same scores, and all 46 AI verdicts identical to ours. His notes, screenshots and run reports are in [`dry_runs/`](dry_runs/README.md).
+- **Reproduced independently:** Neiko re-ran everything on a second Windows laptop with his own Groq and Flagsmith accounts, following only this README. Same scores, and all 46 AI verdicts identical to ours. He then re-checked the latest code (session 4): the demo, the tricks inbox and accuracy. His notes, screenshots and run reports are in [`dry_runs/`](dry_runs/README.md).
 
 ## Run it
 
